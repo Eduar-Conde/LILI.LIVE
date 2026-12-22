@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LILI.LIVE</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+    }
+    .sound-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <video id="player" src="lili-live.mp4" autoplay loop muted playsinline preload="auto"></video>
+  <button class="sound-btn" id="soundBtn" type="button">Activar sonido</button>
+
+  <script>
+    const player = document.getElementById('player');
+    const soundBtn = document.getElementById('soundBtn');
+
+    player.play().catch(() => {});
+
+    soundBtn.addEventListener('click', async () => {
+      player.muted = false;
+      try {
+        await player.play();
+        soundBtn.style.display = 'none';
+      } catch {
+        player.muted = true;
+      }
+    });
+  </script>
+</body>
+</html>
